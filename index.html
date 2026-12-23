@@ -40,13 +40,14 @@ figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:12
 #about{background:var(--lav)}#about p,#about dd{color:var(--ink)}dl{margin:0;display:grid;gap:14px}dt{font-weight:700}dd{margin:0}
 footer{padding:24px max(5vw,16px);font-size:15px}
 @media(max-width:760px){.intro,.two,.bar{grid-template-columns:minmax(0,1fr)}#stage{height:270px}.pics{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pics figure:last-child{grid-column:1/-1}.pics figure:last-child img{aspect-ratio:4/3}}
+.cv{display:inline-block;background:var(--red);color:light-dark(#fff,#1b1020)!important;font-weight:650;text-decoration:none;padding:10px 18px;border-radius:10px}.cv:hover{filter:brightness(.92)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 
 <header class="band" id="top"><div class="in">
 <nav aria-label="Sections"><a href="#coater">Spin coater</a><a href="#tilt">Head-tilt controller</a><a href="#laps">Speed trap</a><a href="#about">About</a></nav>
 <div class="intro"><h1>Hi, I'm Murat&nbsp;Yıldırım</h1>
-<p>I'm a mechanical engineering student at Duke, class of 2029, and I like building things that move. Here are three projects you can play with, starting with a spin coater from my internship.</p></div>
+<div><p>I'm a mechanical engineering student at Duke, class of 2029, and I like building things that move. Here are three projects you can play with, starting with a spin coater from my internship.</p><p style="margin-top:16px"><a class="cv" href="/Murat_Yildirim_Resume.pdf">View my resume</a></p></div></div>
 <div id="stage" role="img" aria-label="Simplified 3D model of a four-station spin coater. Drag to turn it."></div>
 <div class="bar"><label for="rpm">Speed for all four: <b id="rpmv">1200 RPM</b><input id="rpm" type="range" min="0" max="3000" step="50" value="1200"></label>
 <div class="row" id="st" role="group" aria-label="Turn stations on and off"></div></div>
@@ -91,7 +92,7 @@ footer{padding:24px max(5vw,16px);font-size:15px}
 <section class="band" id="about"><div class="in two top"><div><h2>About me</h2>
 <p style="margin-top:18px">I went to high school in Dar es Salaam, Tanzania, and I'm now a sophomore at Duke studying mechanical engineering, with a certificate in robotics and autonomy in progress. I like projects where the mechanical part and the electronics have to be figured out together.</p>
 <p>I'm looking for a summer 2027 internship in mechanical design, robotics or mechatronics.</p>
-<p><a href="mailto:murat.yildirim@duke.edu">murat.yildirim@duke.edu</a><br><a href="https://www.linkedin.com/in/murat-y%C4%B1ld%C4%B1r%C4%B1m-8aa103320">LinkedIn</a><br><a href="https://github.com/murikose">GitHub</a></p></div>
+<p><a href="mailto:murat.yildirim@duke.edu">murat.yildirim@duke.edu</a><br><a href="https://www.linkedin.com/in/murat-y%C4%B1ld%C4%B1r%C4%B1m-8aa103320">LinkedIn</a><br><a href="https://github.com/murikose">GitHub</a><br><a href="/Murat_Yildirim_Resume.pdf">Resume (PDF)</a></p></div>
 <dl><div><dt>Design</dt><dd>Fusion 360, Onshape, design for manufacturing</dd></div><div><dt>Shop</dt><dd>3D printing, laser cutting, soldering, breadboarding, mechanical assembly</dd></div><div><dt>Code and hardware</dt><dd>Arduino (C/C++), Python (scikit-learn), MATLAB, Git, motor encoders</dd></div><div><dt>Languages</dt><dd>Turkish, English, Kiswahili, some Russian and Spanish</dd></div></dl></div></section>
 </main>
 <footer><div class="in">Murat Yıldırım, 2026. <a href="#top">Back to top</a></div></footer>
