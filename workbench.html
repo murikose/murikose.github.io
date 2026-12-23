@@ -5,16 +5,16 @@
 <meta name="description" content="Murat Yıldırım, mechanical engineering at Duke. Projects you can try in the browser.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
-<link rel="stylesheet" href="panel.css"><style>:root{--world:#2f5d73;--hint:#fff}</style></head><body>
+<link rel="stylesheet" href="panel.css?v=2"><style>:root{--world:#2f5d73;--hint:#fff}</style></head><body>
 <div id="scene"></div>
 <main id="panel"></main>
 <script>window.PAGE = {hint:'Click something on the desk to pick it up. Drag to look around.',back:'Put it back',intro:'These are the things I have built. Pick one up from the desk, or start here:'};</script>
-<script src="panel.js"></script>
-<script src="laps.js"></script>
+<script src="panel.js?v=2"></script>
+<script src="laps.js?v=2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="demos.js"></script>
+<script src="demos.js?v=2"></script>
 <script>UI.start();</script>
-<script src="world.js"></script>
+<script src="world.js?v=2"></script>
 <script>
 try {
 const K = World, { T, mat, box, cyl, ball, tor, add, group } = K, W = K.open(document.getElementById('scene'), { shadow: 17, bounce: 0xa88f7a, swing: .4 }), S = W.S, al = mat(0xd5d9e4, { metalness: .5, roughness: .3 }), bk = mat(0x22222c);

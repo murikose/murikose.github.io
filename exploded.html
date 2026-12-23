@@ -5,16 +5,16 @@
 <meta name="description" content="Murat Yıldırım, mechanical engineering at Duke. Projects you can try in the browser.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
-<link rel="stylesheet" href="panel.css"><style>:root{--world:#ffc93c;--hint:#3a2a00}</style></head><body>
+<link rel="stylesheet" href="panel.css?v=2"><style>:root{--world:#ffc93c;--hint:#3a2a00}</style></head><body>
 <div id="scene"></div>
 <main id="panel"></main>
 <script>window.PAGE = {scroll:true,order:['tilt','coater','laps'],hint:'Scroll to take the car apart. Drag to turn it.',back:'Back to top',intro:'Scroll and this car comes apart. Each layer matches a project I worked on:'};</script>
-<script src="panel.js"></script>
-<script src="laps.js"></script>
+<script src="panel.js?v=2"></script>
+<script src="laps.js?v=2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="demos.js"></script>
+<script src="demos.js?v=2"></script>
 <script>UI.start();</script>
-<script src="world.js"></script>
+<script src="world.js?v=2"></script>
 <script>
 try {
 const K = World, { T } = K, W = K.open(document.getElementById('scene'), { shadow: 11, bounce: 0xd9a63a, swing: 3 }), S = W.S, c = K.car(); S.add(c);
