@@ -36,7 +36,7 @@ window.UI = (() => {
   const mark = k => { if (k === now) return; now = k; document.body.classList.toggle('open', k !== 'home'); for (const t of tabs) if (t.dataset.k === k) { t.setAttribute('aria-current', 'true'); const b = t.parentNode; b.scrollLeft = t.offsetLeft - (b.clientWidth - t.offsetWidth) / 2; } else t.removeAttribute('aria-current'); subs.forEach(f => f(k)); };
   const read = () => order.find(k => '#' + V[k][0] === location.hash) || 'home';
   const show = k => { if (P.scroll) return; for (const o of order) art(o).hidden = o !== k; panel.scrollTop = 0; mark(k); };
-  const go = (k, focus) => { const h = '#' + V[k][0]; if (P.scroll) { history.replaceState(null, '', h); art(k).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); } else if (location.hash === h) show(k); else location.hash = h; if (focus) art(k).focus({ preventScroll: true }); };
+  const go = (k, focus) => { if (k === 'resume') { location.href = CV; return; } const h = '#' + V[k][0]; if (P.scroll) { history.replaceState(null, '', h); art(k).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); } else if (location.hash === h) show(k); else location.hash = h; if (focus) art(k).focus({ preventScroll: true }); };
   document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'), k = a && order.find(k => '#' + V[k][0] === a.getAttribute('href')); if (k) { e.preventDefault(); go(k, !a.dataset.k); } });
   addEventListener('hashchange', () => P.scroll ? go(read()) : show(read()));
   addEventListener('keydown', e => e.key === 'Escape' && now !== 'home' && go('home'));
