@@ -18,10 +18,10 @@ window.World = (() => {
     g.tick = (t, dt) => D.forEach((d, i) => d.rotation.y += dt * (9 + i)); return g;
   }
   function headRing() {
-    const g = group(), sk = mat(0xd39a74), H = group(g, 0, 1.75), sens = [], red = C(0xe0252f), blk = C(0x23233a), off = C(0);
-    add(g, new T.SphereGeometry(1.75, 30, 16, 0, 6.3, 0, 1.57), mat(0x3d5a98)).scale.set(1.15, .72, .75); add(g, cyl(.46, .56, 1.1), sk, 0, 1.45);
-    add(H, ball(1.25, 32), sk, 0, 1.25).scale.set(.92, 1.1, 1); add(H, new T.SphereGeometry(1.34, 32, 18, 0, 6.3, 0, 1.35), mat(0x33232a), 0, 1.42, -.1).scale.set(.93, 1.05, 1);
-    for (const x of [-1, 1]) { add(H, ball(.12, 12), mat(0x1b1b2a), x * .42, 1.2, 1.17); add(H, ball(.26, 12), sk, x * 1.15, 1.15); } add(H, ball(.17, 12), sk, 0, .98, 1.26); add(H, new T.TorusGeometry(.3, .04, 8, 16, 2.4), mat(0x8a3b3b), 0, .84, 1.13, [0, 0, Math.PI + .37]);
+    const g = group(), sk = mat(0xc9ccd2, { roughness: .85 }), H = group(g, 0, 1.75), sens = [], red = C(0xe0252f), blk = C(0x23233a), off = C(0);
+    add(g, new T.SphereGeometry(1.75, 30, 16, 0, 6.3, 0, 1.57), mat(0x8b919c)).scale.set(1.15, .72, .75); add(g, cyl(.46, .56, 1.1), sk, 0, 1.45);
+    add(H, ball(1.25, 32), sk, 0, 1.25).scale.set(.92, 1.1, 1);
+    for (const x of [-1, 1]) add(H, ball(.26, 12), sk, x * 1.15, 1.15); add(H, ball(.17, 12), sk, 0, .98, 1.26);
     add(H, tor(1.27, .11), mat(0xffffff), 0, 1.62, 0, [Math.PI / 2, 0, 0]); add(g, tor(2.4, .11, 64), mat(0x1f6fe0), 0, 3.35, 0, [Math.PI / 2, 0, 0]);
     for (const [x, z] of [[0, 1], [1, 0], [0, -1], [-1, 0]]) { add(H, ball(.15, 12), mat(0xd4202a), x * 1.32, 1.62, z * 1.32); sens.push(add(g, box(.5, .38, .5), mat(0x23233a), x * 2.4, 3.35, z * 2.4)); }
     add(g, cyl(.13, .13, 3.2), mat(0x2b2b38), -2.4, 1.6, -.6); add(g, ball(.24), mat(0xe0252f), -2.4, 3.2, -.6); add(g, cyl(.6, .7, .16), mat(0x2b2b38), -2.4, .08, -.6);
@@ -54,23 +54,23 @@ window.World = (() => {
     const R = new T.WebGLRenderer({ antialias: true, alpha: true }); R.setPixelRatio(Math.min(1.75, devicePixelRatio || 1)); R.outputEncoding = T.sRGBEncoding; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; el.prepend(R.domElement);
     const S = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, .5, 200), sun = new T.DirectionalLight(0xffffff, .8), q = o.shadow || 20; S.add(new T.HemisphereLight(0xffffff, o.bounce || 0xa9a4b8, .62), sun, sun.target); sun.position.set(-q * .7, q * 1.5, q * .8); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03; Object.assign(sun.shadow.camera, { left: -q, right: q, top: q, bottom: -q, near: 1, far: q * 4 });
     const views = {}, pins = [], picks = [], ticks = [], v = new T.Vector3(), aim = new T.Vector3(), dir = new T.Vector3(), ta = new T.Vector3(), td = new T.Vector3(); let W = 0, H = 0, dist = 0, now = 'home', yaw = 0, wantYaw = 0, first = true, hot = null, time = 1.2;
-    const view = (k, a, d, w, h) => views[k] = { a: new T.Vector3(...a), d: new T.Vector3(...d).normalize(), w, h };
-    const pin = (k, text, sub, pos, on = n => n === 'home') => { const b = document.createElement('button'); b.className = 'pin'; b.innerHTML = `${text}<small>${sub}</small>`; b.onclick = () => UI.go(k); b.onmouseenter = () => hot = k; b.onmouseleave = () => hot = null; el.append(b); pins.push({ k, b, pos, on }); return b; };
+    const wide = n => !UI.isProj(n); const view = (k, a, d, w, h) => views[k] = { a: new T.Vector3(...a), d: new T.Vector3(...d).normalize(), w, h };
+    const pin = (k, text, sub, pos, on = wide) => { const b = document.createElement('button'); b.className = 'pin'; b.innerHTML = `${text}<small>${sub}</small>`; b.onclick = () => UI.go(k); b.onmouseenter = () => hot = k; b.onmouseleave = () => hot = null; el.append(b); pins.push({ k, b, pos, on }); return b; };
     const pick = (m, k) => { m.userData.go = k; picks.push(m); return m; };
-    const back = document.createElement('button'); back.id = 'back'; back.textContent = PAGE.back; back.onclick = () => UI.go('home'); el.append(back); const hint = document.createElement('p'); hint.id = 'hint'; hint.textContent = PAGE.hint; el.append(hint);
+    const back = document.createElement('button'); back.id = 'back'; back.textContent = 'All projects'; back.onclick = () => UI.go('projects'); el.append(back); const hint = document.createElement('p'); hint.id = 'hint'; hint.textContent = PAGE.hint; el.append(hint);
     const size = () => { W = el.clientWidth; H = el.clientHeight; if (!W || !H) return; R.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); first = first || W < 2; }; const ro = new ResizeObserver(() => { size(); draw(0); }); 
     const ray = new T.Raycaster(), at = e => { const r = el.getBoundingClientRect(); ray.setFromCamera({ x: (e.clientX - r.left) / W * 2 - 1, y: 1 - (e.clientY - r.top) / H * 2 }, cam); const h = ray.intersectObjects(picks, true)[0]; let p = h && h.object; while (p && !p.userData.go) p = p.parent; return p ? p.userData.go : null; };
     let px = null, moved = 0; const cv = R.domElement;
-    cv.onpointerdown = e => { px = e.clientX; moved = 0; cv.setPointerCapture(e.pointerId); }; cv.onpointermove = e => { if (px !== null) { const d = e.clientX - px; moved += Math.abs(d); px = e.clientX; const m = now === 'home' ? (o.swing || .6) : 9; wantYaw = Math.max(-m, Math.min(m, wantYaw - d * .006)); } else if (e.pointerType === 'mouse') { hot = at(e); el.style.cursor = hot && hot !== now ? 'pointer' : ''; } };
+    cv.onpointerdown = e => { px = e.clientX; moved = 0; cv.setPointerCapture(e.pointerId); }; cv.onpointermove = e => { if (px !== null) { const d = e.clientX - px; moved += Math.abs(d); px = e.clientX; const m = wide(now) ? (o.swing || .6) : 9; wantYaw = Math.max(-m, Math.min(m, wantYaw - d * .006)); } else if (e.pointerType === 'mouse') { hot = at(e); el.style.cursor = hot && hot !== now ? 'pointer' : ''; } };
     cv.onpointerup = e => { px = null; if (moved < 6) { const k = at(e); if (k && k !== now) UI.go(k); } hot = null; }; cv.onpointercancel = () => px = null; cv.onpointerleave = () => hot = null;
     const Y = new T.Vector3(0, 1, 0);
     function draw(dt) {
-      if (!W || !H) return; if (!calm) time += dt; const w = views[now], tf = Math.tan(cam.fov * Math.PI / 360), D = Math.max(w.h / tf, w.w / (tf * cam.aspect)), k = first || calm ? 1 : 1 - Math.exp(-dt * 4.2); first = false; yaw += (wantYaw - yaw) * (calm ? 1 : 1 - Math.exp(-dt * 9));
+      if (!W || !H) return; if (!calm) time += dt; const w = views[now] || views.home, tf = Math.tan(cam.fov * Math.PI / 360), D = Math.max(w.h / tf, w.w / (tf * cam.aspect)), k = first || calm ? 1 : 1 - Math.exp(-dt * 4.2); first = false; yaw += (wantYaw - yaw) * (calm ? 1 : 1 - Math.exp(-dt * 9));
       ta.copy(w.a); td.copy(w.d); aim.lerp(ta, k); dir.lerp(td, k).normalize(); dist += (D - dist) * k; v.copy(dir).applyAxisAngle(Y, yaw).multiplyScalar(dist).add(aim); cam.position.copy(v); cam.lookAt(aim); for (const f of ticks) f(time, calm ? 0 : dt, now);
       R.render(S, cam);
       for (const p of pins) { const on = p.on(now); p.b.classList.toggle('off', !on); p.b.classList.toggle('hot', hot === p.k); if (on) { v.copy(typeof p.pos === 'function' ? p.pos() : p.pos).project(cam); const bw = p.b.offsetWidth, bh = p.b.offsetHeight, x = Math.max(6, Math.min(W - bw - 6, (v.x + 1) / 2 * W - bw / 2)), y = Math.max(6, (1 - v.y) / 2 * H - bh - 12); p.b.style.transform = `translate(${x}px,${y}px)`; } }
     }
-    UI.on(k => { now = k; wantYaw = yaw = Math.atan2(Math.sin(yaw), Math.cos(yaw)); wantYaw = 0; hot = null; back.hidden = k === 'home'; hint.hidden = k !== 'home'; if (calm) draw(0); });
+    UI.on(k => { now = k; wantYaw = yaw = Math.atan2(Math.sin(yaw), Math.cos(yaw)); wantYaw = 0; hot = null; back.hidden = wide(k); hint.hidden = !wide(k); if (calm) draw(0); });
     let prev = 0; const loop = t => { draw(Math.min(.5, (t - prev) / 1000)); prev = t; requestAnimationFrame(loop); }; 
     return { S, sun, view, pin, pick, ticks, views, run() { size(); ro.observe(el); requestAnimationFrame(t => { prev = t; loop(t); }); } };
   }

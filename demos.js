@@ -68,9 +68,9 @@ function loop(el, fn) {
     for (const [n, x, y] of S) { const on = n === dir; g.fillStyle = on ? red : dark ? '#c9c7e6' : '#26263a'; g.beginPath(); g.roundRect(x * 118 - 15, y * 118 - 11, 30, 22, 5); g.fill(); if (on) { g.strokeStyle = red; g.lineWidth = 2; for (const r of [22, 29]) { g.beginPath(); g.arc(x * 118, y * 118, r, 0, 7); g.stroke(); } } }
     const hx = head.x * 42, hy = head.y * 42;
     g.fillStyle = 'rgba(20,20,50,.16)'; g.beginPath(); g.ellipse(6, 10, 66, 46, 0, 0, 7); g.fill();
-    g.fillStyle = '#7a4a9e'; g.beginPath(); g.ellipse(0, 6, 68, 34, 0, 0, 7); g.fill();
-    g.translate(hx, hy); g.fillStyle = '#c98f6b'; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(s * 43, 0, 8, 12, 0, 0, 7); g.fill(); } g.beginPath(); g.moveTo(-7, -46); g.lineTo(0, -57); g.lineTo(7, -46); g.fill();
-    g.fillStyle = '#33232a'; g.beginPath(); g.ellipse(0, 0, 42, 49, 0, 0, 7); g.fill(); g.strokeStyle = '#f3f1fb'; g.lineWidth = 8; g.beginPath(); g.ellipse(0, 0, 40, 47, 0, 0, 7); g.stroke();
+    g.fillStyle = '#8b919c'; g.beginPath(); g.ellipse(0, 6, 68, 34, 0, 0, 7); g.fill();
+    g.translate(hx, hy); g.fillStyle = '#c3c7ce'; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(s * 43, 0, 8, 12, 0, 0, 7); g.fill(); } g.beginPath(); g.moveTo(-7, -46); g.lineTo(0, -57); g.lineTo(7, -46); g.fill();
+    g.fillStyle = '#d3d6dc'; g.beginPath(); g.ellipse(0, 0, 42, 49, 0, 0, 7); g.fill(); g.strokeStyle = '#f3f1fb'; g.lineWidth = 8; g.beginPath(); g.ellipse(0, 0, 40, 47, 0, 0, 7); g.stroke();
     g.fillStyle = red; for (const [, x, y] of S) { g.beginPath(); g.arc(x * 40, y * 47, 6, 0, 7); g.fill(); } g.restore();
     const go = dir === 'forward' ? 95 : dir === 'reverse' ? -65 : dir ? 60 : 0; car.v += (go - car.v) * Math.min(1, dt * 7);
     if (dir === 'left') car.a -= 2.4 * dt; if (dir === 'right') car.a += 2.4 * dt;
