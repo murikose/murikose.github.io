@@ -1,102 +1,49 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<title>Murat Yıldırım</title>
-<meta name="claude:search" content="Personal engineering portfolio website for a mechanical engineering student. Visitors run a 3D four-station spin coater, drive a small car by tilting a head, and try to beat a decision tree at spotting speed bumps from real lap data. Lavender, blue and red, with project photos.">
-<meta name="description" content="Murat Yıldırım, mechanical engineering at Duke. Projects you can try in the browser.">
+<html lang="en"><head><meta charset="utf-8"><link rel="canonical" href="https://murikose.github.io/">
+<title>Murat Yıldırım, engineering portfolio</title>
+<meta name="claude:search" content="A personal engineering portfolio shown as a 3D workbench. A spin coater, a head-tilt controller, a speed trap and a resume sit on a wooden desk. Clicking a project lifts it off the desk and opens a write-up with photos, results and an interactive demo in a side panel. Clicking the resume opens it as a PDF.">
+<meta name="description" content="Murat Yıldırım, mechanical engineering at Duke. Portfolio: a four-station spin coater, a head-tilt controller and an ultrasonic speed trap.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#15142a);--ink:light-dark(#19182e,#efeefa);--soft:light-dark(#55536f,#b5b2d2);--lav:light-dark(#c6c2ee,#37336b);--line:light-dark(#d9d7ea,#3b3860);--blue:light-dark(#0f5fd0,#7db3ff);--red:light-dark(#d4202a,#ff6b6b);--card:light-dark(#fff,#201e3d)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
-h1,h2{font-stretch:118%;font-weight:750;line-height:1.05;letter-spacing:-.015em;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(30px,4.4vw,46px)}h3{font-size:19px;margin:0 0 6px}
-p{margin:0 0 14px;max-width:66ch}a{color:inherit;text-underline-offset:3px}a:hover{color:var(--blue)}
-nav{display:flex;flex-wrap:wrap;gap:0 22px}nav a{padding:10px 0;min-height:44px}
-#top{background:var(--lav);padding-top:16px;padding-bottom:28px}
-.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px 48px;align-items:end;margin-top:20px}.intro p{margin:0}
-#st button{min-width:92px}#stage{position:relative;height:clamp(300px,48vh,500px);margin-top:8px;touch-action:pan-y;cursor:grab}#stage canvas{display:block;width:100%;height:100%}
-#stage img{width:100%;height:100%;object-fit:contain}
-.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center;background:var(--card);border-radius:14px;padding:16px 20px}
-.row{display:flex;flex-wrap:wrap;gap:8px}label b{font-variant-numeric:tabular-nums}
-button{font:600 16px Archivo,Arial,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
-button:hover{background:var(--lav)}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-input[type=range]{display:block;width:100%;height:32px;accent-color:var(--red)}
-.note{font-size:14px;color:var(--soft);margin:10px 0 0;max-width:none}#top .note{color:var(--ink)}
-.sub{color:var(--soft);margin:10px 0 26px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px}.two.top{align-items:start}
-figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:12px;object-fit:cover}figcaption{font-size:14px;color:var(--soft);margin-top:8px}
-.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}.pics img{aspect-ratio:4/5}
-.play{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-#tilt{background:light-dark(#e7effc,#1b2547)}#tilt .play{border:0}
-#pad,#road{display:block;width:100%;touch-action:none;border-radius:10px}#pad{cursor:grab}
-#road{background:#43455c;margin-top:12px}
-#laps{border-top:1px solid var(--line)}
-#chart{display:block;width:100%;height:290px}.big{font-size:clamp(38px,6vw,60px);font-weight:750;font-stretch:115%;line-height:1;font-variant-numeric:tabular-nums}
-.score{display:flex;gap:28px;margin:18px 0 0;font-variant-numeric:tabular-nums}#say{min-height:3.1em;margin:14px 0 0}
-#about{background:var(--lav)}#about p,#about dd{color:var(--ink)}dl{margin:0;display:grid;gap:14px}dt{font-weight:700}dd{margin:0}
-footer{padding:24px max(5vw,16px);font-size:15px}
-@media(max-width:760px){.intro,.two,.bar{grid-template-columns:minmax(0,1fr)}#stage{height:270px}.pics{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pics figure:last-child{grid-column:1/-1}.pics figure:last-child img{aspect-ratio:4/3}}
-.cv{display:inline-block;background:var(--red);color:light-dark(#fff,#1b1020)!important;font-weight:650;text-decoration:none;padding:10px 18px;border-radius:10px}.cv:hover{filter:brightness(.92)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head><body>
-
-<header class="band" id="top"><div class="in">
-<nav aria-label="Sections"><a href="#coater">Spin coater</a><a href="#tilt">Head-tilt controller</a><a href="#laps">Speed trap</a><a href="#about">About</a></nav>
-<div class="intro"><h1>Hi, I'm Murat&nbsp;Yıldırım</h1>
-<div><p>I'm a mechanical engineering student at Duke, class of 2029, and I like building things that move. Here are three projects you can play with, starting with a spin coater from my internship.</p><p style="margin-top:16px"><a class="cv" href="/Murat_Yildirim_Resume.pdf">View my resume</a></p></div></div>
-<div id="stage" role="img" aria-label="Simplified 3D model of a four-station spin coater. Drag to turn it."></div>
-<div class="bar"><label for="rpm">Speed for all four: <b id="rpmv">1200 RPM</b><input id="rpm" type="range" min="0" max="3000" step="50" value="1200"></label>
-<div class="row" id="st" role="group" aria-label="Turn stations on and off"></div></div>
-<p class="note">Drag the model to turn it. This is a simplified model with made-up motor behavior, not the original CAD.</p>
-</div></header>
-
-<main>
-<section class="band" id="coater"><div class="in"><h2>Four-station spin coater</h2>
-<p class="sub">Smartlens, Sunnyvale, CA. Manufacturing engineering intern, summer 2026</p>
-<div class="two top"><figure><img src="img/spin-coater-cad.jpg" width="1065" height="615" alt="Fusion 360 model of a long box with four motors in a row and a small screen at one end"><figcaption>My Fusion 360 model with the lid off. The screen shows the speed.</figcaption></figure>
-<div><p>Smartlens makes sensors, and one coating step was done one part at a time. I designed a spin coater with four stations so four parts could be coated in the same cycle.</p>
-<h3>The box</h3><p>It is 3 mm laser-cut acrylic with finger joints, about 536 × 150 × 100 mm. The motor clamps are PETG because it holds up better to the chemicals. Adhesive flies off while the parts spin, so a removable 3D-printed trough catches it.</p>
-<h3>The controls</h3><p>Each station has its own motor, encoder and on/off button, and one dial sets the speed for all of them, up to 3,000 RPM. An Arduino Mega reads the encoders and adjusts the power to hold that speed. I tuned it on one motor before moving to four.</p></div></div>
-</div></section>
-
-<section class="band" id="tilt"><div class="in"><h2>Head-tilt RC car controller</h2>
-<p class="sub">“Neckflix”, Duke EGR 101 with Project Tadpole, team of 5, spring 2026</p>
-<div class="two top"><div class="play"><canvas id="pad" height="300" tabindex="0" role="img" aria-label="Head seen from above inside a ring of four sensors. Drag the head or use the arrow keys to drive."></canvas>
-<canvas id="road" height="170" role="img" aria-label="Small car driven by the head tilt"></canvas>
-<p class="note" id="sig" aria-live="polite">Drag the head toward a sensor, or click it and use the arrow keys.</p></div>
-<div><p>Some kids can't use a normal RC car remote because of limited hand mobility. Our team built a way to drive one by tilting your head. I led the mechanical and electrical work.</p>
-<h3>How it works</h3><p>The headband has magnets sewn in. Tilting your head brings a magnet close to one of the Hall-effect sensors in the ring, and an Arduino Nano turns that into forward, reverse, left or right.</p>
-<h3>What tripped us up</h3><p>We expected a button press on the remote to send 5 V. When I probed it, it was the other way around: the car moved when the 5 V went away. We changed the circuit to use relays. Next time I would test the remote before designing anything around it.</p>
-<h3>How it did</h3><p>After stronger magnets, better sensors and a soldered board, the sensors read correctly about 92% of the time. We showed it at the Duke Design Expo.</p></div></div>
-<div class="pics"><figure><img loading="lazy" src="img/sensor-ring.jpg" width="800" height="858" alt="Blue ring with sensors taped to it on a workbench"><figcaption>Testing the sensor ring</figcaption></figure><figure><img loading="lazy" src="img/remote.jpg" width="800" height="1086" alt="Opened RC remote with wires soldered to it"><figcaption>The remote with wires soldered to its buttons</figcaption></figure><figure><img loading="lazy" src="img/mount-arm.jpg" width="800" height="1067" alt="Red, purple and black 3D-printed arm with a ball joint"><figcaption>3D-printed arm that clamps to a wheelchair, table or bed</figcaption></figure></div>
-</div></section>
-
-<section class="band" id="laps"><div class="in"><h2>Can you spot the speed bump?</h2>
-<p class="sub">Ultrasonic speed trap, Duke EGR 105, team of 3, spring 2026</p>
-<div class="two top"><div class="play"><div class="row" id="set" role="group" aria-label="Choose the data"></div>
-<p style="margin:18px 0 4px">This lap averaged</p><div class="big" id="spd"></div>
-<div class="row" style="margin-top:18px"><button id="yes">Bump</button><button id="no">No bump</button><button id="next">Next lap</button></div>
-<p id="say" aria-live="polite"></p><div class="score"><span>You <b id="you">0 / 0</b></span><span>Decision tree <b id="bot">0 / 0</b></span></div></div>
-<div><p>We ran a toy car around a 3.18 m track and timed each lap with an ultrasonic sensor. The question was whether lap time and speed alone could tell you if there was a speed bump on the track.</p>
-<p>It is harder than it sounds. In the clean runs the bump only slowed the car by about half a centimeter per second. The laps in this game are real ones that the model was tested on and never trained on.</p>
-<p>I trained the decision tree. It got 21 of 24 test laps right on the clean runs, and 22 of 24 when we added random stops. With so few laps, I wouldn't read much into the second score being higher. My teammates led the Arduino side and compared a KNN model.</p>
-<p><a href="https://github.com/murikose/speed-bump-detection-ml">Code and data on GitHub</a></p></div></div>
-<h3 style="margin-top:36px">Every lap we recorded, <span id="cap"></span></h3><svg id="chart" role="img" aria-label="Lap speeds with and without a bump"></svg>
-<div class="two" style="margin-top:28px;align-items:center"><figure><img loading="lazy" src="img/speed-trap.jpg" width="1400" height="679" alt="Arduino, ultrasonic sensor and LCD wired on a breadboard"></figure><p>The speed trap: an Arduino Uno, an HC-SR04 ultrasonic sensor and an LCD for the readout.</p></div>
-</div></section>
-
-<section class="band" id="about"><div class="in two top"><div><h2>About me</h2>
-<p style="margin-top:18px">I went to high school in Dar es Salaam, Tanzania, and I'm now a sophomore at Duke studying mechanical engineering, with a certificate in robotics and autonomy in progress. I like projects where the mechanical part and the electronics have to be figured out together.</p>
-<p><a href="mailto:murat.yildirim@duke.edu">murat.yildirim@duke.edu</a><br><a href="https://www.linkedin.com/in/murat-y%C4%B1ld%C4%B1r%C4%B1m-8aa103320">LinkedIn</a><br><a href="https://github.com/murikose">GitHub</a><br><a href="/Murat_Yildirim_Resume.pdf">Resume (PDF)</a></p></div>
-<dl><div><dt>Design</dt><dd>Fusion 360, Onshape, design for manufacturing</dd></div><div><dt>Shop</dt><dd>3D printing, laser cutting, soldering, breadboarding, mechanical assembly</dd></div><div><dt>Code and hardware</dt><dd>Arduino (C/C++), Python (scikit-learn), MATLAB, Git, motor encoders</dd></div><div><dt>Languages</dt><dd>Turkish, English, Kiswahili, some Russian and Spanish</dd></div></dl></div></section>
-</main>
-<footer><div class="in">Murat Yıldırım, 2026. <a href="#top">Back to top</a></div></footer>
-
-<script src="laps.js"></script>
+<link rel="stylesheet" href="panel.css?v=3"><style>:root{--world:#46525d;--hint:#fff}</style></head><body>
+<div id="scene"></div>
+<main id="panel"></main>
+<script>window.PAGE = {hint:'Select an object on the desk to open it. Drag to look around.',intro:'Three projects from my internship and my courses at Duke. Select one here or on the workbench.'};</script>
+<script src="panel.js?v=3"></script>
+<script src="laps.js?v=3"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="site.js"></script>
+<script src="demos.js?v=3"></script>
+<script>UI.start();</script>
+<script src="world.js?v=3"></script>
+<script>
+try {
+const K = World, { T, mat, box, cyl, ball, tor, add, group } = K, W = K.open(document.getElementById('scene'), { shadow: 17, bounce: 0xa88f7a, swing: .4 }), S = W.S, al = mat(0xd5d9e4, { metalness: .5, roughness: .3 }), bk = mat(0x22222c);
+// Desk and pegboard
+for (let i = 0; i < 6; i++) add(S, box(60, .6, 2.46), mat([0xb08d6a, 0xaa8764, 0xb4916e][i % 3], { roughness: .8 }), 0, -.3, -4.4 + i * 2.5); add(S, box(60, 1.4, .3), mat(0x8d6d4e), 0, -.9, 9.5);
+add(S, box(60, 40, .4), mat(0x46525d), 0, 10, -6.2); add(S, box(24, 9.4, .25), mat(0xd3d6d8), 0, 6.2, -5.9);
+{ const m = new T.InstancedMesh(cyl(.07, .07, .04, 10), mat(0x80868c), 31 * 12), o = new T.Object3D(); o.rotation.x = Math.PI / 2; for (let i = 0; i < 31; i++) for (let j = 0; j < 12; j++) { o.position.set(-11.4 + i * .76, 2.05 + j * .76, -5.77); o.updateMatrix(); m.setMatrixAt(i * 12 + j, o.matrix); } S.add(m); }
+// Tools on the wall
+const hang = (x, y, r = 0) => { const g = group(S, x, y, -5.55); g.rotation.z = r; add(g, cyl(.05, .05, .4, 8), al, 0, 0, 0, [Math.PI / 2, 0, 0]); return g; };
+for (let i = 0; i < 4; i++) { const g = hang(-9.6 + i * .95, 9.2 - i * .1), h = 2.6 - i * .3, s = 1 - i * .12; add(g, box(.26 * s, h, .1), al, 0, -h / 2); for (const e of [0, -h]) add(g, tor(.27 * s, .1, 24), al, 0, e); }
+for (let i = 0; i < 3; i++) { const g = hang(7 + i * 1.1, 9.4); add(g, cyl(.2, .24, 1.1, 14), mat(0x2f3a46), 0, -.5); add(g, cyl(.06, .06, 1.6 - i * .25, 10), al, 0, -1.8 + i * .12); }
+{ const g = hang(-3.4, 9.2); add(g, cyl(.11, .13, 3, 12), mat(0xb97f49), 0, -1.6); add(g, box(1.3, .5, .45), bk, 0, .05); }
+for (const [x, y, c] of [[.6, 8.6, 0x8a2f34], [2.7, 8.6, 0x5a6672]]) { const g = hang(x, y); const z = [Math.PI / 2, 0, 0]; add(g, cyl(.82, .82, .5, 40), mat(0x2b2b38), 0, -.6, .1, z); for (const y of [-.18, .38]) add(g, cyl(1, 1, .08, 40), mat(c), 0, -.6, y, z); add(g, cyl(.3, .3, .02, 24), mat(0xd3d6d8), 0, -.6, .42, z); } // filament spools
+// Bits on the desk
+{ const g = group(S, -.4, 0, 6.2); g.rotation.y = .25; add(g, box(4.4, .1, .36), al, 0, .1); add(g, box(.3, .1, 1.3), al, -2, .1, .45); add(g, box(.9, .16, .6), al, -.7, .13, .05); add(g, box(.28, .1, 1), al, -1, .1, .45); add(g, box(.6, .05, .3), bk, -.7, .23, 0); } // calipers
+{ const g = group(S, 9.9, 0, -2.9); add(g, cyl(.75, .68, 1.7, 30), mat(0xf4f3ee), 0, .85); add(g, cyl(.64, .64, .04, 30), mat(0x4a2c1d), 0, 1.69); add(g, tor(.42, .1, 24), mat(0xf4f3ee), .85, .85); } // mug
+for (const [x, z, r] of [[1.1, 4.9, .3], [1.7, 5.4, 1.3], [.9, 5.5, 2.2]]) { const g = group(S, x, .1, z); g.rotation.set(0, r, Math.PI / 2); add(g, cyl(.07, .07, .6, 10), al, 0, 0); add(g, cyl(.15, .15, .12, 6), al, 0, .33); }
+add(S, box(9, .06, 5.2), mat(0x3a4b4c), 6, .03, 4.6); add(S, box(8.4, .065, 4.6), mat(0x435657), 6, .032, 4.6); // cutting mat
+// Things you can pick up
+const items = {}, item = (k, x, z, r, lift, y = 0) => { const g = group(S, x, y, z); g.rotation.y = r; items[k] = { g, y, r, lift, h: 0, spin: 0 }; return W.pick(g, k === 'about' ? 'resume' : k); }; // the clipboard opens the resume itself
+const a = item('coater', -4.8, -2.5, .16, 2.1), ac = K.coater(); ac.scale.setScalar(1.55); a.add(ac); W.ticks.push(ac.tick);
+const h = item('tilt', 4.6, -2.3, -.2, 1.5), hc = K.headRing(); hc.scale.setScalar(1); h.add(hc); W.ticks.push(hc.tick);
+const t = item('laps', 5.9, 4.4, -.12, 1.9, .07); { const s = K.speedTrap(); s.scale.setScalar(1.05); s.position.set(-.6, 0, -1.1); t.add(s); const c = K.car(); c.scale.setScalar(.52); c.position.set(-1.4, .02, 1.2); t.add(c); const b = K.bump(1.7); b.scale.set(.7, .6, 1); b.position.set(1.3, 0, 1.2); t.add(b); }
+const r = item('about', -6.2, 4.7, .16, 2, .02); add(r, box(4.3, .08, 5), mat(0xb98a55), 0, .04, 0); add(r, box(1.4, .16, .4), al, 0, .14, -2.3); // clipboard
+{ const m = K.screen(760, 900, c => { c.fillStyle = '#fff'; c.fillRect(0, 0, 760, 900); c.fillStyle = '#17171f'; c.textAlign = 'center'; c.font = '700 66px Archivo,Arial'; c.fillText('Murat Yıldırım', 380, 120); c.font = '500 34px Archivo,Arial'; c.fillText('Mechanical engineering, Duke', 380, 176); c.textAlign = 'left'; let y = 250; for (const [w, n] of [['Education', 2], ['Experience', 5], ['Projects', 5], ['Skills', 2]]) { c.fillStyle = '#17171f'; c.font = '700 34px Archivo,Arial'; c.fillText(w, 60, y); c.fillRect(60, y + 12, 640, 3); y += 40; c.fillStyle = '#c9c9d2'; for (let i = 0; i < n; i++, y += 23) c.fillRect(60, y, i === n - 1 ? 420 : 610, 9); y += 48; } }); add(r, box(3.7, .02, 4.4), mat(0xffffff), 0, .1, .15); const f = add(r, new T.PlaneGeometry(3.7, 4.4), m, 0, .115, .15, [-Math.PI / 2, 0, 0]); f.castShadow = false; }
+W.ticks.push((time, dt, now) => { for (const k in items) { const o = items[k], up = k === now ? 1 : 0, f = K.calm ? 1 : 1 - Math.exp(-dt * 4.5); o.h += (up - o.h) * f; o.g.position.y = o.y + o.h * o.lift; if (k === 'about') { o.g.rotation.x = o.h * .75; o.g.rotation.y = o.r * (1 - o.h); } else { if (up) o.spin += dt * .35; else o.spin += (Math.round(o.spin / 6.2832) * 6.2832 - o.spin) * f; o.g.rotation.y = o.r + o.spin; } } });
+W.view('home', [0, 2, .3], [0, .55, 1], 11.6, 8.6); W.view('coater', [-4.8, 3, -2.5], [0, .5, 1], 5.4, 3.6); W.view('tilt', [4.6, 3.9, -2.3], [0, .28, 1], 3.9, 3.7); W.view('laps', [5.9, 2.4, 4.4], [0, .7, 1], 4.4, 3.4);
+const V = (x, y, z) => new T.Vector3(x, y, z); W.pin('coater', 'Spin coater', 'Project, Smartlens', V(-4.8, 2.3, -2.9)); W.pin('tilt', 'Head-tilt controller', 'Project, Duke', V(4.6, 5.3, -2.3)); W.pin('laps', 'Speed trap', 'Project, Duke', V(6.6, 1.7, 3.4)); W.pin('resume', 'Resume', 'Open the PDF', V(-6.2, .5, 2.7));
+W.run();
+} catch (e) { console.warn('3D view unavailable', e); document.body.classList.add('flat'); }
+</script>
 </body></html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Murat Yıldırım</title>
+<meta name="claude:search" content="Personal engineering portfolio website for a mechanical engineering student. Visitors run a 3D four-station spin coater, drive a small car by tilting a head, and try to beat a decision tree at spotting speed bumps from real lap data. Lavender, blue and red, with project photos.">
+<meta name="description" content="Murat Yıldırım, mechanical engineering at Duke. Projects you can try in the browser.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15142a);--ink:light-dark(#19182e,#efeefa);--soft:light-dark(#55536f,#b5b2d2);--lav:light-dark(#c6c2ee,#37336b);--line:light-dark(#d9d7ea,#3b3860);--blue:light-dark(#0f5fd0,#7db3ff);--red:light-dark(#d4202a,#ff6b6b);--card:light-dark(#fff,#201e3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2{font-stretch:118%;font-weight:750;line-height:1.05;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(30px,4.4vw,46px)}h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 14px;max-width:66ch}a{color:inherit;text-underline-offset:3px}a:hover{color:var(--blue)}
+nav{display:flex;flex-wrap:wrap;gap:0 22px}nav a{padding:10px 0;min-height:44px}
+#top{background:var(--lav);padding-top:16px;padding-bottom:28px}
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px 48px;align-items:end;margin-top:20px}.intro p{margin:0}
+#st button{min-width:92px}#stage{position:relative;height:clamp(300px,48vh,500px);margin-top:8px;touch-action:pan-y;cursor:grab}#stage canvas{display:block;width:100%;height:100%}
+#stage img{width:100%;height:100%;object-fit:contain}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center;background:var(--card);border-radius:14px;padding:16px 20px}
+.row{display:flex;flex-wrap:wrap;gap:8px}label b{font-variant-numeric:tabular-nums}
+button{font:600 16px Archivo,Arial,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
+button:hover{background:var(--lav)}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+input[type=range]{display:block;width:100%;height:32px;accent-color:var(--red)}
+.note{font-size:14px;color:var(--soft);margin:10px 0 0;max-width:none}#top .note{color:var(--ink)}
+.sub{color:var(--soft);margin:10px 0 26px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px}.two.top{align-items:start}
+figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:12px;object-fit:cover}figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}.pics img{aspect-ratio:4/5}
+.play{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+#tilt{background:light-dark(#e7effc,#1b2547)}#tilt .play{border:0}
+#pad,#road{display:block;width:100%;touch-action:none;border-radius:10px}#pad{cursor:grab}
+#road{background:#43455c;margin-top:12px}
+#laps{border-top:1px solid var(--line)}
+#chart{display:block;width:100%;height:290px}.big{font-size:clamp(38px,6vw,60px);font-weight:750;font-stretch:115%;line-height:1;font-variant-numeric:tabular-nums}
+.score{display:flex;gap:28px;margin:18px 0 0;font-variant-numeric:tabular-nums}#say{min-height:3.1em;margin:14px 0 0}
+#about{background:var(--lav)}#about p,#about dd{color:var(--ink)}dl{margin:0;display:grid;gap:14px}dt{font-weight:700}dd{margin:0}
+footer{padding:24px max(5vw,16px);font-size:15px}
+@media(max-width:760px){.intro,.two,.bar{grid-template-columns:minmax(0,1fr)}#stage{height:270px}.pics{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pics figure:last-child{grid-column:1/-1}.pics figure:last-child img{aspect-ratio:4/3}}
+.cv{display:inline-block;background:var(--red);color:light-dark(#fff,#1b1020)!important;font-weight:650;text-decoration:none;padding:10px 18px;border-radius:10px}.cv:hover{filter:brightness(.92)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+
+<header class="band" id="top"><div class="in">
+<nav aria-label="Sections"><a href="#coater">Spin coater</a><a href="#tilt">Head-tilt controller</a><a href="#laps">Speed trap</a><a href="#about">About</a></nav>
+<div class="intro"><h1>Hi, I'm Murat&nbsp;Yıldırım</h1>
+<div><p>I'm a mechanical engineering student at Duke, class of 2029, and I like building things that move. Here are three projects you can play with, starting with a spin coater from my internship.</p><p style="margin-top:16px"><a class="cv" href="/Murat_Yildirim_Resume.pdf">View my resume</a></p></div></div>
+<div id="stage" role="img" aria-label="Simplified 3D model of a four-station spin coater. Drag to turn it."></div>
+<div class="bar"><label for="rpm">Speed for all four: <b id="rpmv">1200 RPM</b><input id="rpm" type="range" min="0" max="3000" step="50" value="1200"></label>
+<div class="row" id="st" role="group" aria-label="Turn stations on and off"></div></div>
+<p class="note">Drag the model to turn it. This is a simplified model with made-up motor behavior, not the original CAD.</p>
+</div></header>
+
+<main>
+<section class="band" id="coater"><div class="in"><h2>Four-station spin coater</h2>
+<p class="sub">Smartlens, Sunnyvale, CA. Manufacturing engineering intern, summer 2026</p>
+<div class="two top"><figure><img src="img/spin-coater-cad.jpg" width="1065" height="615" alt="Fusion 360 model of a long box with four motors in a row and a small screen at one end"><figcaption>My Fusion 360 model with the lid off. The screen shows the speed.</figcaption></figure>
+<div><p>Smartlens makes sensors, and one coating step was done one part at a time. I designed a spin coater with four stations so four parts could be coated in the same cycle.</p>
+<h3>The box</h3><p>It is 3 mm laser-cut acrylic with finger joints, about 536 × 150 × 100 mm. The motor clamps are PETG because it holds up better to the chemicals. Adhesive flies off while the parts spin, so a removable 3D-printed trough catches it.</p>
+<h3>The controls</h3><p>Each station has its own motor, encoder and on/off button, and one dial sets the speed for all of them, up to 3,000 RPM. An Arduino Mega reads the encoders and adjusts the power to hold that speed. I tuned it on one motor before moving to four.</p></div></div>
+</div></section>
+
+<section class="band" id="tilt"><div class="in"><h2>Head-tilt RC car controller</h2>
+<p class="sub">“Neckflix”, Duke EGR 101 with Project Tadpole, team of 5, spring 2026</p>
+<div class="two top"><div class="play"><canvas id="pad" height="300" tabindex="0" role="img" aria-label="Head seen from above inside a ring of four sensors. Drag the head or use the arrow keys to drive."></canvas>
+<canvas id="road" height="170" role="img" aria-label="Small car driven by the head tilt"></canvas>
+<p class="note" id="sig" aria-live="polite">Drag the head toward a sensor, or click it and use the arrow keys.</p></div>
+<div><p>Some kids can't use a normal RC car remote because of limited hand mobility. Our team built a way to drive one by tilting your head. I led the mechanical and electrical work.</p>
+<h3>How it works</h3><p>The headband has magnets sewn in. Tilting your head brings a magnet close to one of the Hall-effect sensors in the ring, and an Arduino Nano turns that into forward, reverse, left or right.</p>
+<h3>What tripped us up</h3><p>We expected a button press on the remote to send 5 V. When I probed it, it was the other way around: the car moved when the 5 V went away. We changed the circuit to use relays. Next time I would test the remote before designing anything around it.</p>
+<h3>How it did</h3><p>After stronger magnets, better sensors and a soldered board, the sensors read correctly about 92% of the time. We showed it at the Duke Design Expo.</p></div></div>
+<div class="pics"><figure><img loading="lazy" src="img/sensor-ring.jpg" width="800" height="858" alt="Blue ring with sensors taped to it on a workbench"><figcaption>Testing the sensor ring</figcaption></figure><figure><img loading="lazy" src="img/remote.jpg" width="800" height="1086" alt="Opened RC remote with wires soldered to it"><figcaption>The remote with wires soldered to its buttons</figcaption></figure><figure><img loading="lazy" src="img/mount-arm.jpg" width="800" height="1067" alt="Red, purple and black 3D-printed arm with a ball joint"><figcaption>3D-printed arm that clamps to a wheelchair, table or bed</figcaption></figure></div>
+</div></section>
+
+<section class="band" id="laps"><div class="in"><h2>Can you spot the speed bump?</h2>
+<p class="sub">Ultrasonic speed trap, Duke EGR 105, team of 3, spring 2026</p>
+<div class="two top"><div class="play"><div class="row" id="set" role="group" aria-label="Choose the data"></div>
+<p style="margin:18px 0 4px">This lap averaged</p><div class="big" id="spd"></div>
+<div class="row" style="margin-top:18px"><button id="yes">Bump</button><button id="no">No bump</button><button id="next">Next lap</button></div>
+<p id="say" aria-live="polite"></p><div class="score"><span>You <b id="you">0 / 0</b></span><span>Decision tree <b id="bot">0 / 0</b></span></div></div>
+<div><p>We ran a toy car around a 3.18 m track and timed each lap with an ultrasonic sensor. The question was whether lap time and speed alone could tell you if there was a speed bump on the track.</p>
+<p>It is harder than it sounds. In the clean runs the bump only slowed the car by about half a centimeter per second. The laps in this game are real ones that the model was tested on and never trained on.</p>
+<p>I trained the decision tree. It got 21 of 24 test laps right on the clean runs, and 22 of 24 when we added random stops. With so few laps, I wouldn't read much into the second score being higher. My teammates led the Arduino side and compared a KNN model.</p>
+<p><a href="https://github.com/murikose/speed-bump-detection-ml">Code and data on GitHub</a></p></div></div>
+<h3 style="margin-top:36px">Every lap we recorded, <span id="cap"></span></h3><svg id="chart" role="img" aria-label="Lap speeds with and without a bump"></svg>
+<div class="two" style="margin-top:28px;align-items:center"><figure><img loading="lazy" src="img/speed-trap.jpg" width="1400" height="679" alt="Arduino, ultrasonic sensor and LCD wired on a breadboard"></figure><p>The speed trap: an Arduino Uno, an HC-SR04 ultrasonic sensor and an LCD for the readout.</p></div>
+</div></section>
+
+<section class="band" id="about"><div class="in two top"><div><h2>About me</h2>
+<p style="margin-top:18px">I went to high school in Dar es Salaam, Tanzania, and I'm now a sophomore at Duke studying mechanical engineering, with a certificate in robotics and autonomy in progress. I like projects where the mechanical part and the electronics have to be figured out together.</p>
+<p><a href="mailto:murat.yildirim@duke.edu">murat.yildirim@duke.edu</a><br><a href="https://www.linkedin.com/in/murat-y%C4%B1ld%C4%B1r%C4%B1m-8aa103320">LinkedIn</a><br><a href="https://github.com/murikose">GitHub</a><br><a href="/Murat_Yildirim_Resume.pdf">Resume (PDF)</a></p></div>
+<dl><div><dt>Design</dt><dd>Fusion 360, Onshape, design for manufacturing</dd></div><div><dt>Shop</dt><dd>3D printing, laser cutting, soldering, breadboarding, mechanical assembly</dd></div><div><dt>Code and hardware</dt><dd>Arduino (C/C++), Python (scikit-learn), MATLAB, Git, motor encoders</dd></div><div><dt>Languages</dt><dd>Turkish, English, Kiswahili, some Russian and Spanish</dd></div></dl></div></section>
+</main>
+<footer><div class="in">Murat Yıldırım, 2026. <a href="#top">Back to top</a></div></footer>
+
+<script src="laps.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="site.js"></script>
+</body></html>
